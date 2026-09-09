@@ -185,3 +185,7 @@ See `.env.example` for all options. Key categories:
 ## Known Issues & Improvements
 
 See [`IMPROVEMENTS.md`](IMPROVEMENTS.md) for a comprehensive, prioritized list of 80 improvement suggestions across security, reliability, performance, UX, code quality, and testing — generated from a full codebase audit.
+
+## CI runners
+
+Every workflow reads its runner from the repo variables `CI_LINUX` / `CI_WINDOWS` / `CI_MACOS` (`fromJSON(vars.CI_LINUX || '"<fallback>"')`); never hard-code `ubuntu-latest`/`windows-latest`/`macos-*` in `runs-on`. `ci-runners status|apply <ubicloud|github|local|vms|blacksmith>|lint|snippet` (on PATH) flips the whole repo; presets in `.github/ci-runners.json`. Owner order of preference (2026-09-09): Ubicloud for Linux, self-hosted VMs/Mac mini, GitHub-hosted only when asked.
